@@ -7,89 +7,87 @@ namespace LINQ
 	{
 		static void Main(string[] args)
 		{
-
-			List<Product> ProductList = new List<Product>
-{
-	new Product { ProductID = 1, ProductName = "Chai", Category = "Beverages", UnitPrice = 18.00M, UnitsInStock = 10 },
-	new Product { ProductID = 2, ProductName = "Chang", Category = "Beverages", UnitPrice = 19.00M, UnitsInStock = 0 },
-	new Product { ProductID = 3, ProductName = "Aniseed Syrup", Category = "Condiments", UnitPrice = 10.00M, UnitsInStock = 13 },
-	new Product { ProductID = 4, ProductName = "Chef Anton's Gumbo Mix", Category = "Condiments", UnitPrice = 21.35M, UnitsInStock = 0 },
-	new Product { ProductID = 5, ProductName = "Ikura", Category = "Seafood", UnitPrice = 31.00M, UnitsInStock = 31 },
-	new Product { ProductID = 6, ProductName = "Konbu", Category = "Seafood", UnitPrice = 6.00M, UnitsInStock = 22 }
-};
-
 			//Q1
-			var seafood = ProductList.Where(p => p.Category == "Seafood");
-			foreach (var p in seafood)
-				Console.WriteLine($"{p.ProductName}: {p.UnitPrice:C2}");
+			var top3Expensive = ProductList.OrderByDescending(p => p.UnitPrice).Take(3);
+
 			//Q2
-			var names = ProductList.Select(p => p.ProductName);
-			foreach (var name in names)
-				Console.WriteLine(name);
+			var page2 = ProductList.Skip(5).Take(5);
 
 			//Q3
-			var sortedByPrice = ProductList.OrderBy(p => p.UnitPrice);
-			foreach (var p in sortedByPrice)
-				Console.WriteLine($"{p.ProductName}: {p.UnitPrice:C2}");
+			var cheapUntil25 = ProductList.OrderBy(p => p.UnitPrice).TakeWhile(p => p.UnitPrice < 25);
 
 			//Q4
-
-			var midRange = ProductList.Where(p => p.UnitPrice >= 10 && p.UnitPrice <= 30);
+			bool allSeafoodInStock = ProductList.Where(p => p.Category == "Seafood").All(p => p.UnitsInStock > 0);
 
 			//Q5
-			var stockCondiments = ProductList.Where(p => p.Category == "Condiments" && p.UnitsInStock > 0);
-			//Q6
-			var productStatus = ProductList.Select(p => new
-			{
-				Name = p.ProductName,
-				Price = p.UnitPrice,
-				StockStatus = p.UnitsInStock > 0 ? "Available" : "Out of Stock"
-			});
+			int[] ids = { 3, 9, 13, 18 };
+			bool containsNine = ids.Contains(9);
 
-			foreach (var item in productStatus)
-				Console.WriteLine($"{item.Name} - {item.Price:C2} ({item.StockStatus})");
+			//Q6
+			var groupWithCount = ProductList.GroupBy(p => p.Category)
+											.Select(g => new { Category = g.Key, Count = g.Count() });
 
 			//Q7
-			var indexedNames = ProductList.Select((p, index) => $"{index + 1}. {p.ProductName}");
-			foreach (var line in indexedNames)
-				Console.WriteLine(line);
+			var namesByCategory = ProductList.GroupBy(p => p.Category)
+											 .Select(g => new { Category = g.Key, Names = g.Select(p => p.ProductName) });
+
 			//Q8
-			var sortedList = ProductList.OrderBy(p => p.Category)
-							.ThenByDescending(p => p.UnitPrice);
+			var categoriesMoreThan3 = ProductList.GroupBy(p => p.Category)
+												 .Where(g => g.Count() > 3)
+												 .Select(g => g.Key);
 
+			//Q9 (Query Syntax)
+			var countryStats = from c in CustomerList
+							   group c by c.Country into g
+							   select new
+							   {
+								   Country = g.Key,
+								   Count = g.Count(),
+								   TotalValue = g.SelectMany(c => c.Orders).Sum(o => o.Total)
+							   };
 
-			//Q9
-			var beverages = ProductList.Where(p => p.Category == "Beverages")
-						   .OrderByDescending(p => p.UnitsInStock);
-
-			foreach (var p in beverages)
-				Console.WriteLine($"{p.ProductName}: {p.UnitsInStock}");
 			//Q10
-			var lateOrders = from c in CustomerList
-							 from o in c.Orders
-							 where o.OrderDate.Year >= 1997
-							 select new { c.CustomerID, o.OrderDate };
-
+			int totalStock = ProductList.Sum(p => p.UnitsInStock);
 
 			//Q11
-			var nameWithPos = ProductList.Select((p, i) => $"{i}. {p.ProductName}");
+			var minPrice = ProductList.Min(p => p.UnitPrice);
+			var maxPrice = ProductList.Max(p => p.UnitPrice);
 
 			//Q12
-			string[] Arr = { "aPPLE", "AbAcUs", "bRaNcH", "BlUeBeRrY", "ClOvEr", "cHeRry" };
-
-			var sortedArr = Arr.OrderBy(word => word.Length)
-							   .ThenBy(word => word, StringComparer.OrdinalIgnoreCase);
+			var distinctCategories = ProductList.Select(p => p.Category).Distinct();
 
 			//Q13
-			string[] digits = { "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine" };
+			int[] setA = { 1, 3, 5, 7, 9, 11, 13 };
+			int[] setB = { 3, 6, 9, 12, 15, 13 };
+			var diffIds = setA.Except(setB);
 
-			var result = digits.Where(d => d.Length > 1 && d[1] == 'i')
-							   .Reverse();
-			// Output: nine, eight, six, five
+			//Q14
+			string[] list1 = { "Germany", "France", "UK", "Spain" };
+			string[] list2 = { "france", "SPAIN", "Italy" };
+			var diffCountries = list1.Except(list2, StringComparer.OrdinalIgnoreCase);
 
+			//Q15
+			var productDict = ProductList.ToDictionary(p => p.ProductID);
+			var p18 = productDict.ContainsKey(18) ? productDict[18] : null;
 
+			//Q16
+			var firstOver50 = ProductList.First(p => p.UnitPrice > 50);
 
+			//Q17
+			var firstOver500 = ProductList.FirstOrDefault(p => p.UnitPrice > 500);
 
+			//Q18
+			var row7 = Enumerable.Range(1, 12).Select(i => $"{i} * 7 = {i * 7}");
+
+			//Q19
+			var evens = Enumerable.Range(1, 30).Where(n => n % 2 == 0);
+
+			//Q20
+			var concatNames = ProductList.Take(3).Select(p => p.ProductName)
+										 .Concat(CustomerList.Take(3).Select(c => c.CompanyName));
+
+			//Q21
+			var productCustomerPairs = ProductList.Zip(CustomerList, (p, c) => $"{p.ProductName} sold to {c.CompanyName}");
 
 
 
