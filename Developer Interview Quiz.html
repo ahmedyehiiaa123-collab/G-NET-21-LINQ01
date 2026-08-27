@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<!-- saved from url=(0048)file:///C:/Users/abdel/Downloads/dev_quiz_1.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Developer Interview Quiz</title>
+<link href="./Developer Interview Quiz_files/css2" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --danger: #ef4444;
+    --success: #22c55e;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --card-shadow: 0 0 0 1px var(--border), 0 20px 60px rgba(0,0,0,0.5);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding-bottom: 60px;
+  }
+
+  /* Animated grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .glow-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .glow-orb-1 { width: 500px; height: 500px; background: var(--accent); top: -100px; right: -100px; }
+  .glow-orb-2 { width: 400px; height: 400px; background: var(--accent2); bottom: 100px; left: -150px; }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 24px 16px;
+  }
+
+  /* Header */
+  .quiz-header {
+    text-align: center;
+    padding: 48px 24px 36px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+  .quiz-header .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(124,58,237,0.15));
+    border: 1px solid rgba(0,212,255,0.3);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  .quiz-header h1 {
+    font-size: clamp(28px, 6vw, 48px);
+    font-weight: 800;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #fff 30%, var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+  }
+  .quiz-header p {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+  .topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 20px;
+  }
+  .topic-tag {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 6px;
+  }
+  .topic-tag span { color: var(--accent); margin-right: 4px; }
+
+  /* Name gate */
+  #name-gate {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 48px 36px;
+    text-align: center;
+    box-shadow: var(--card-shadow);
+    animation: fadeUp 0.6s ease both;
+  }
+  #name-gate h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  #name-gate p { color: var(--muted); margin-bottom: 32px; font-size: 14px; }
+  .input-wrap {
+    position: relative;
+    max-width: 360px;
+    margin: 0 auto 24px;
+  }
+  .input-wrap input {
+    width: 100%;
+    background: var(--bg);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 20px;
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .input-wrap input:focus { border-color: var(--accent); }
+  .input-wrap input::placeholder { color: var(--muted); }
+  .btn-start {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 40px;
+    font-family: 'Sora', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: opacity 0.2s, transform 0.1s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-start:active { transform: scale(0.97); opacity: 0.9; }
+  .name-error { color: var(--danger); font-size: 13px; margin-top: 10px; min-height: 20px; }
+
+  /* Progress */
+  #quiz-section { display: none; animation: fadeUp 0.5s ease both; }
+  .progress-bar-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .progress-label { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .progress-track {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 100px;
+    transition: width 0.4s ease;
+  }
+  .q-counter { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); white-space: nowrap; }
+
+  /* Questions */
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: clamp(20px, 4vw, 36px);
+    margin-bottom: 16px;
+    box-shadow: var(--card-shadow);
+    animation: fadeUp 0.4s ease both;
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--surface2);
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+  .q-category {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+  .cat-oop { background: rgba(0,212,255,0.1); color: var(--accent); border: 1px solid rgba(0,212,255,0.2); }
+  .cat-linq { background: rgba(124,58,237,0.1); color: #a78bfa; border: 1px solid rgba(124,58,237,0.2); }
+  .cat-efcore { background: rgba(16,185,129,0.1); color: var(--accent3); border: 1px solid rgba(16,185,129,0.2); }
+  .cat-web { background: rgba(251,146,60,0.1); color: #fb923c; border: 1px solid rgba(251,146,60,0.2); }
+
+  .question-text {
+    font-size: clamp(14px, 2.5vw, 16px);
+    font-weight: 600;
+    line-height: 1.65;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+  .question-text code {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--accent);
+  }
+
+  .choices { display: flex; flex-direction: column; gap: 10px; }
+  .choice-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--surface2);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 16px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .choice-label:hover { border-color: rgba(0,212,255,0.4); background: rgba(0,212,255,0.04); }
+  .choice-label input[type="radio"] { display: none; }
+  .choice-letter {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    transition: all 0.2s;
+    margin-top: 1px;
+  }
+  .choice-text {
+    font-size: clamp(13px, 2.2vw, 14px);
+    line-height: 1.55;
+    color: var(--text);
+    flex: 1;
+  }
+  .choice-label.selected { border-color: var(--accent); background: rgba(0,212,255,0.07); }
+  .choice-label.selected .choice-letter { background: var(--accent); color: #000; border-color: var(--accent); }
+
+  /* Submit */
+  .submit-zone {
+    text-align: center;
+    padding: 32px 0 0;
+  }
+  .btn-submit {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 16px 56px;
+    font-family: 'Sora', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: opacity 0.2s, transform 0.1s;
+    box-shadow: 0 8px 32px rgba(0,212,255,0.25);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-submit:active { transform: scale(0.97); opacity: 0.9; }
+  .submit-note { color: var(--muted); font-size: 12px; margin-top: 12px; }
+
+  /* Results */
+  #result-section {
+    display: none;
+    animation: fadeUp 0.6s ease both;
+  }
+  .result-hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: clamp(32px, 6vw, 56px);
+    text-align: center;
+    margin-bottom: 32px;
+    box-shadow: var(--card-shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .result-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(0,212,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .result-student { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+  .result-student strong { color: var(--accent); }
+  .result-score-big {
+    font-size: clamp(56px, 14vw, 96px);
+    font-weight: 800;
+    line-height: 1;
+    margin: 8px 0;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .result-score-big.grade-a { color: var(--success); }
+  .result-score-big.grade-b { color: #facc15; }
+  .result-score-big.grade-c { color: #fb923c; }
+  .result-score-big.grade-f { color: var(--danger); }
+  .result-out-of { color: var(--muted); font-size: 16px; margin-bottom: 16px; }
+  .result-percent {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  .result-percent.grade-a { background: rgba(34,197,94,0.1); color: var(--success); border: 1px solid rgba(34,197,94,0.3); }
+  .result-percent.grade-b { background: rgba(250,204,21,0.1); color: #facc15; border: 1px solid rgba(250,204,21,0.3); }
+  .result-percent.grade-c { background: rgba(251,146,60,0.1); color: #fb923c; border: 1px solid rgba(251,146,60,0.3); }
+  .result-percent.grade-f { background: rgba(239,68,68,0.1); color: var(--danger); border: 1px solid rgba(239,68,68,0.3); }
+  .result-funny {
+    font-size: clamp(14px, 3vw, 16px);
+    line-height: 1.6;
+    color: var(--text);
+    font-style: italic;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 20px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .result-breakdown {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+  .breakdown-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+  .breakdown-chip .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .dot-correct { background: var(--success); }
+  .dot-wrong { background: var(--danger); }
+  .dot-skip { background: var(--muted); }
+
+  /* Answer review */
+  .review-header {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .review-header::before {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 24px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2));
+    border-radius: 2px;
+  }
+  .review-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: clamp(16px, 3vw, 24px);
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .review-card.correct { border-color: rgba(34,197,94,0.4); }
+  .review-card.wrong { border-color: rgba(239,68,68,0.35); }
+  .review-card.skipped { border-color: rgba(100,116,139,0.4); }
+  .review-card.correct::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--success); }
+  .review-card.wrong::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--danger); }
+  .review-card.skipped::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--muted); }
+  .review-q-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .review-status {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .status-correct { background: rgba(34,197,94,0.1); color: var(--success); }
+  .status-wrong { background: rgba(239,68,68,0.1); color: var(--danger); }
+  .status-skipped { background: rgba(100,116,139,0.1); color: var(--muted); }
+  .review-q-text { font-size: 14px; font-weight: 600; line-height: 1.55; margin-bottom: 12px; color: var(--text); }
+  .review-q-text code { font-family: 'JetBrains Mono', monospace; background: var(--surface2); padding: 1px 5px; border-radius: 4px; color: var(--accent); font-size: 12px; }
+  .review-answers { display: flex; flex-direction: column; gap: 6px; }
+  .review-answer {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .review-answer.your-correct { background: rgba(34,197,94,0.1); color: var(--success); }
+  .review-answer.correct-ans { background: rgba(34,197,94,0.08); color: var(--success); border: 1px dashed rgba(34,197,94,0.3); }
+  .review-answer.your-wrong { background: rgba(239,68,68,0.1); color: #fca5a5; }
+  .review-answer-icon { flex-shrink: 0; font-size: 14px; margin-top: 1px; }
+  .btn-retry {
+    display: inline-block;
+    margin-top: 32px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 14px 36px;
+    border-radius: 12px;
+    font-family: 'Sora', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    text-align: center;
+  }
+  .btn-retry:hover { border-color: var(--accent); color: var(--accent); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 480px) {
+    .progress-bar-wrap { flex-wrap: wrap; gap: 8px; }
+    .q-counter { margin-left: auto; }
+    .result-breakdown { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+<div class="glow-orb glow-orb-1"></div>
+<div class="glow-orb glow-orb-2"></div>
+
+<div class="wrapper">
+  <div class="quiz-header">
+    <div class="badge">🎯 Interview Prep Quiz</div>
+    <h1>Developer<br>Challenge</h1>
+    <p>40 interview-style questions covering core .NET development concepts. No guessing — every option is designed to test real understanding.</p>
+    <div class="topics">
+      <div class="topic-tag"><span>⬡</span> OOP × 5</div>
+      <div class="topic-tag"><span>⬡</span> LINQ × 5</div>
+      <div class="topic-tag"><span>⬡</span> EF Core × 10</div>
+      <div class="topic-tag"><span>⬡</span> Web &amp; ASP.NET × 20</div>
+    </div>
+  </div>
+
+  <!-- Name Gate -->
+  <div id="name-gate">
+    <h2>Who's Taking the Quiz?</h2>
+    <p>Your name will appear on your result. No anonymous submissions!</p>
+    <div class="input-wrap">
+      <input type="text" id="student-name" placeholder="Enter your full name..." autocomplete="name" autocorrect="off" spellcheck="false">
+    </div>
+    <br>
+    <button class="btn-start" onclick="startQuiz()">Start the Quiz →</button>
+    <div class="name-error" id="name-error"></div>
+  </div>
+
+  <!-- Quiz Section -->
+  <div id="quiz-section">
+    <div class="progress-bar-wrap">
+      <span class="progress-label">Progress</span>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      <span class="q-counter" id="q-counter">0 / 40</span>
+    </div>
+    <div id="questions-container"></div>
+    <div class="submit-zone">
+      <button class="btn-submit" onclick="submitQuiz()">Submit Answers</button>
+      <div class="submit-note">Make sure you've answered all 40 questions before submitting</div>
+    </div>
+  </div>
+
+  <!-- Results Section -->
+  <div id="result-section">
+    <div class="result-hero">
+      <div class="result-student">Results for <strong id="result-name"></strong></div>
+      <div class="result-score-big" id="result-score"></div>
+      <div class="result-out-of" id="result-out-of"></div>
+      <div class="result-percent" id="result-percent"></div>
+      <div class="result-funny" id="result-funny"></div>
+      <div class="result-breakdown">
+        <div class="breakdown-chip"><div class="dot dot-correct"></div><span id="chip-correct">0 Correct</span></div>
+        <div class="breakdown-chip"><div class="dot dot-wrong"></div><span id="chip-wrong">0 Wrong</span></div>
+        <div class="breakdown-chip"><div class="dot dot-skip"></div><span id="chip-skip">0 Skipped</span></div>
+      </div>
+    </div>
+    <div class="review-header">Answer Review</div>
+    <div id="review-container"></div>
+    <div style="text-align:center">
+      <button class="btn-retry" onclick="location.reload()">↺ Take Quiz Again</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const ALL_QUESTIONS = [
+  // OOP (5 questions)
+  {
+    id: 'o1', cat: 'OOP', catClass: 'cat-oop',
+    q: 'In OOP, what accurately describes <code>encapsulation</code>?',
+    options: [
+      'Restricting direct access to object internals and exposing behavior through a public interface',
+      'Allowing subclasses to override parent methods to change their runtime behavior',
+      'Enabling an object to take multiple forms based on the reference type used to access it',
+      'Defining a contract of members that a class must implement without any implementation details'
+    ],
+    answer: 0
+  },
+  {
+    id: 'o2', cat: 'OOP', catClass: 'cat-oop',
+    q: 'A class <code>Dog</code> extends <code>Animal</code> and overrides <code>Speak()</code>. When you call <code>Speak()</code> on an <code>Animal</code> reference pointing to a <code>Dog</code> instance, which method runs?',
+    options: [
+      'Dog.Speak() — because the runtime dispatches based on the actual instance type',
+      'Animal.Speak() — because the declared reference type is Animal',
+      'Both methods run and the results are combined at runtime',
+      'It depends on whether the method is marked virtual in the Animal class'
+    ],
+    answer: 0
+  },
+  {
+    id: 'o3', cat: 'OOP', catClass: 'cat-oop',
+    q: 'Which statement about <code>abstract</code> classes vs <code>interface</code> in C# is most accurate?',
+    options: [
+      'An abstract class can have fields and method implementations; an interface can only declare method signatures by default',
+      'An interface can have instance fields; an abstract class cannot have any implementation',
+      'A class can inherit from multiple abstract classes but only one interface',
+      'Abstract classes and interfaces are interchangeable and differ only in naming convention'
+    ],
+    answer: 0
+  },
+  {
+    id: 'o4', cat: 'OOP', catClass: 'cat-oop',
+    q: 'What is the primary purpose of the <code>virtual</code> keyword in C#?',
+    options: [
+      'To mark a method as overridable so derived classes can provide their own implementation',
+      'To prevent a method from being overridden in any derived class',
+      'To hide a base class method using the derived class\'s own version without polymorphism',
+      'To indicate that a method has no body and must be implemented in a subclass'
+    ],
+    answer: 0
+  },
+  {
+    id: 'o5', cat: 'OOP', catClass: 'cat-oop',
+    q: 'Which pillar of OOP allows the same interface to be used for different underlying data types, resolved at runtime?',
+    options: [
+      'Polymorphism — multiple forms of a method resolved dynamically based on the object\'s runtime type',
+      'Encapsulation — binding data and methods together to restrict access from outside',
+      'Inheritance — acquiring members of a parent class automatically in a child class',
+      'Abstraction — hiding complex implementation details behind a simplified interface'
+    ],
+    answer: 0
+  },
+
+  // LINQ (5 questions)
+  {
+    id: 'l1', cat: 'LINQ', catClass: 'cat-linq',
+    q: 'What does LINQ\'s <code>deferred execution</code> mean in practice?',
+    options: [
+      'The query expression is not evaluated until it is iterated (e.g., in a foreach or ToList())',
+      'The query is compiled ahead of time and cached in memory for reuse across calls',
+      'Results are computed immediately when the query is defined and stored in a local variable',
+      'Execution happens on a background thread so the main thread remains unblocked'
+    ],
+    answer: 0
+  },
+  {
+    id: 'l2', cat: 'LINQ', catClass: 'cat-linq',
+    q: 'What is the difference between <code>IEnumerable&lt;T&gt;</code> and <code>IQueryable&lt;T&gt;</code> when used with LINQ?',
+    options: [
+      'IQueryable translates expressions into a query language (e.g., SQL) executed on a remote source; IEnumerable runs in-memory on client side',
+      'IEnumerable performs server-side filtering; IQueryable brings all data into memory then filters',
+      'IQueryable can only be used with in-memory collections; IEnumerable works with databases',
+      'They are identical at runtime — the difference is only in compile-time type safety'
+    ],
+    answer: 0
+  },
+  {
+    id: 'l3', cat: 'LINQ', catClass: 'cat-linq',
+    q: 'Given <code>var result = list.Where(x => x.Age > 18).Select(x => x.Name).FirstOrDefault();</code>, which part triggers immediate execution?',
+    options: [
+      'FirstOrDefault() — it forces evaluation and returns a single element immediately',
+      'Where() — it materializes the filtered collection at that point',
+      'Select() — it projects and evaluates the collection synchronously',
+      'The entire chain is lazy and only executes when result is printed'
+    ],
+    answer: 0
+  },
+  {
+    id: 'l4', cat: 'LINQ', catClass: 'cat-linq',
+    q: 'What is the correct behavior of <code>GroupBy</code> in LINQ?',
+    options: [
+      'It groups elements by a key into IGrouping&lt;TKey, TElement&gt; collections, preserving all elements',
+      'It selects only the first element of each group and discards duplicates',
+      'It sorts elements by a key ascending and returns a flat ordered sequence',
+      'It joins two sequences on a common key similar to SQL INNER JOIN'
+    ],
+    answer: 0
+  },
+  {
+    id: 'l5', cat: 'LINQ', catClass: 'cat-linq',
+    q: 'When would you choose <code>.Any()</code> over <code>.Count() > 0</code> in a LINQ query against a database?',
+    options: [
+      '.Any() stops at the first match making it more efficient; .Count() scans all rows even if the first qualifies',
+      '.Count() is always preferred because it returns exact numbers useful for logging',
+      '.Any() returns the matching element while .Count() only returns a boolean',
+      'Both are identical in SQL translation and performance; it is purely a style preference'
+    ],
+    answer: 0
+  },
+
+  // EF Core (10 questions)
+  {
+    id: 'e1', cat: 'EF Core', catClass: 'cat-efcore',
+    q: 'What is the role of <code>DbContext</code> in Entity Framework Core?',
+    options: [
+      'It represents a session with the database — tracking entity changes and coordinating reads/writes',
+      'It is the static SQL query builder that generates parameterized queries from LINQ',
+      'It manages database migrations only and has no role in runtime data access',
+      'It acts as the connection pool manager that reuses open SQL connections'
+    ],
+    answer: 0
+  },
+  {
+    id: 'e2', cat: 'EF Core', catClass: 'cat-efcore',
+    q: 'What does EF Core\'s <code>change tracker</code> do?',
+    options: [
+      'It monitors retrieved entities and detects modifications to generate the appropriate UPDATE SQL on SaveChanges()',
+      'It logs all SQL statements executed and stores them in an audit table automatically',
+      'It synchronizes the in-memory entity state with the database in real time without explicit saves',
+      'It tracks which migrations have been applied and what schema version the database is at'
+    ],
+    answer: 0
+  },
+  {
+    id: 'e3', cat: 'EF Core', catClass: 'cat-efcore',
+    q: 'What is the difference between <code>eager loading</code> and <code>lazy loading</code> in EF Core?',
+    options: [
+      'Eager loading fetches related data upfront with Include(); lazy loading loads related data on first access via navigation property',
+      'Lazy loading is always faster because it only loads what is needed; eager loading is always slower',
+      'Eager loading requires no configuration; lazy loading requires adding Include() calls to every query',
+      'They produce identical SQL — the difference is only in how the C# code is written'
+    ],
+    answer: 0
+  },
+  {
+    id: 'e4', cat: 'EF Core', catClass: 'cat-efcore',
+    q: 'What happens when you call <code>SaveChanges()</code> on a DbContext?',
+    options: [
+      'EF Core wraps all pending tracked changes in a transaction and sends the appropriate SQL INSERT/UPDATE/DELETE statements',
+      'It saves the current state of all entities to an in-memory cache for later persistence',
+      'It resets the change tracker and discards all pending changes without touching the database',
+      'It reloads all entities from the database to ensure the in-memory state is synchronized'
+    ],
+    answer: 0
+  },
+  {
+    id: 'e5', cat: 'EF Core', catClass: 'cat-efcore',
+    q: 'What problem does the <code>N+1 query problem</code> describe in EF Core?',
+    options: [
+      'Fetching 1 collection then issuing N additional queries — one per element — to load related data that should have been included upfront',
+      'Running a single query that returns N+1 more rows than expected due to a missing WHERE clause',
+      'Having N entities and adding 1 more causing an index overflow exception in the database',
+      'Executing a query inside a loop where each iteration creates a new DbContext instance'
+    ],
+    answer: 0
+  },
+  {
+    id: 'e6', cat: 'EF Core', catClass: 'cat-efcore',
+    q: 'What is the purpose of EF Core <code>migrations</code>?',
+    options: [
+      'To evolve the database schema over time in a versioned, code-driven way that can be applied or rolled back',
+      'To move data between two databases in a structured format with transformation logic',
+      'To seed the database with initial test data on every application startup',
+      'To switch the application between different database providers without code changes'
+    ],
+    answer: 0
+  },
+  {
+    id: 'e7', cat: 'EF Core', catClass: 'cat-efcore',
+    q: 'When should you use <code>AsNoTracking()</code> in an EF Core query?',
+    options: [
+      'For read-only queries where you will not update the entities — it improves performance by skipping change tracking overhead',
+      'Whenever you want to prevent the query from being cached by the database query planner',
+      'For write operations where you want EF Core to skip the transaction and execute directly',
+      'When querying large tables to automatically split the query into batches'
+    ],
+    answer: 0
+  },
+  {
+    id: 'e8', cat: 'EF Core', catClass: 'cat-efcore',
+    q: 'How does EF Core handle <code>concurrency conflicts</code> when two users update the same row?',
+    options: [
+      'Using a concurrency token (e.g., row version) — EF throws DbUpdateConcurrencyException if the row was modified since it was read',
+      'EF Core automatically merges both changes using a last-write-wins strategy with no exception thrown',
+      'The first update always succeeds; the second is silently discarded by the database',
+      'EF Core locks the row on read so concurrent updates are physically impossible'
+    ],
+    answer: 0
+  },
+  {
+    id: 'e9', cat: 'EF Core', catClass: 'cat-efcore',
+    q: 'What is the difference between <code>Code First</code> and <code>Database First</code> approaches in EF Core?',
+    options: [
+      'Code First defines entity classes and generates the schema; Database First reverse-engineers models from an existing database',
+      'Database First is recommended for new projects; Code First is only for legacy databases with fixed schemas',
+      'Code First generates stored procedures; Database First generates LINQ queries from existing procedures',
+      'They produce different SQL at runtime — Code First uses parameterized queries; Database First uses raw SQL strings'
+    ],
+    answer: 0
+  },
+  {
+    id: 'e10', cat: 'EF Core', catClass: 'cat-efcore',
+    q: 'What does the <code>Owned Entity</code> concept represent in EF Core?',
+    options: [
+      'A value object that belongs exclusively to a parent entity and has no identity of its own in the database',
+      'An entity that can only be accessed by the user who created it, enforcing row-level security',
+      'A child entity that is deleted automatically when the parent entity is deleted via cascade',
+      'An entity stored in a separate schema owned by a different database user'
+    ],
+    answer: 0
+  },
+
+  // Web & ASP.NET (10 questions)
+  {
+    id: 'w1', cat: 'Web & HTTP', catClass: 'cat-web',
+    q: 'What is the difference between the internet and the World Wide Web (WWW)?',
+    options: [
+      'The internet is the global network infrastructure; the WWW is a service running on top of it using HTTP to deliver hyperlinked documents',
+      'The WWW is the physical cables and routers; the internet is the software protocol layer on top',
+      'They are identical terms — WWW is simply the formal name for the internet',
+      'The internet handles email only; the WWW handles all other types of network traffic'
+    ],
+    answer: 0
+  },
+  {
+    id: 'w2', cat: 'Web & HTTP', catClass: 'cat-web',
+    q: 'What is the role of DNS in a web request?',
+    options: [
+      'It translates a human-readable domain name (e.g., example.com) into the IP address of the server hosting that domain',
+      'It encrypts the communication channel between the browser and the web server',
+      'It routes packets across different network segments to find the shortest path to the destination',
+      'It validates SSL certificates to ensure the server\'s identity before a connection is established'
+    ],
+    answer: 0
+  },
+  {
+    id: 'w3', cat: 'Web & HTTP', catClass: 'cat-web',
+    q: 'Which accurately describes the anatomy of an HTTP Request?',
+    options: [
+      'A request line (method + URL + HTTP version), headers (key-value metadata), and an optional body',
+      'A status line (code + phrase), headers (metadata), and a mandatory body with the resource',
+      'Only headers and a body — the method is embedded inside a special Content-Type header',
+      'A URL, a payload, and a signature — all encoded in a single Base64 string'
+    ],
+    answer: 0
+  },
+  {
+    id: 'w4', cat: 'Web & HTTP', catClass: 'cat-web',
+    q: 'An HTTP response returns status code 301. What does this mean?',
+    options: [
+      'Moved Permanently — the resource has a new URI and clients should update their bookmarks/caches',
+      'Unauthorized — the request requires valid authentication credentials to access the resource',
+      'Bad Request — the server cannot understand the request due to invalid syntax or malformed data',
+      'Service Unavailable — the server is temporarily unable to handle the request due to overload'
+    ],
+    answer: 0
+  },
+  {
+    id: 'w5', cat: 'Web & HTTP', catClass: 'cat-web',
+    q: 'What is the purpose of the Accept header in an HTTP request?',
+    options: [
+      'It tells the server which media types the client can understand, enabling content negotiation (e.g., JSON vs XML)',
+      'It specifies the encoding format of the request body being sent by the client to the server',
+      'It grants the server permission to cache the response for a specified duration',
+      'It authenticates the client by carrying a bearer token or API key'
+    ],
+    answer: 0
+  },
+  {
+    id: 'w6', cat: 'Web & HTTP', catClass: 'cat-web',
+    q: 'What is Kestrel in ASP.NET Core and how does it differ from IIS?',
+    options: [
+      'Kestrel is the built-in cross-platform web server for ASP.NET Core; IIS is a Windows-only reverse proxy/web server typically placed in front of it',
+      'Kestrel is Microsoft\'s production reverse proxy; IIS is the internal in-process HTTP listener',
+      'Kestrel handles static files only; IIS is required to process dynamic ASP.NET Core routes',
+      'Kestrel and IIS are interchangeable names for the same Windows-based HTTP listener component'
+    ],
+    answer: 0
+  },
+  {
+    id: 'w7', cat: 'Web & HTTP', catClass: 'cat-web',
+    q: 'Why is a reverse proxy recommended in front of Kestrel in production?',
+    options: [
+      'It handles TLS termination, load balancing, static file serving, and acts as a security buffer between the internet and the app',
+      'Kestrel cannot handle HTTPS at all, so a proxy is the only way to support secure connections',
+      'A reverse proxy is required to enable session state and cookie management in ASP.NET Core',
+      'Without a reverse proxy, Kestrel automatically binds to a random port on each restart'
+    ],
+    answer: 0
+  },
+  {
+    id: 'w8', cat: 'Web & HTTP', catClass: 'cat-web',
+    q: 'In ASP.NET Core, what does launchSettings.json control?',
+    options: [
+      'Development-time launch profiles including the server URLs, environment variables, and whether to use Kestrel or IIS Express',
+      'The production deployment configuration including database connection strings and logging levels',
+      'The NuGet package restore behavior and build tool settings for the project',
+      'Authentication middleware configuration specifying which providers are enabled at startup'
+    ],
+    answer: 0
+  },
+  {
+    id: 'w9', cat: 'Web & HTTP', catClass: 'cat-web',
+    q: 'What is the significance of the ASPNETCORE_ENVIRONMENT variable?',
+    options: [
+      'It sets the runtime environment (Development/Staging/Production) which controls which config files load and which error detail is shown',
+      'It defines the operating system target so ASP.NET Core selects the correct native runtime',
+      'It specifies the database environment (dev DB vs prod DB) used by Entity Framework migrations',
+      'It sets the log verbosity level only — it has no effect on which appsettings files are loaded'
+    ],
+    answer: 0
+  },
+  {
+    id: 'w10', cat: 'Web & HTTP', catClass: 'cat-web',
+    q: 'In ASP.NET Core\'s configuration system, which source has the highest precedence?',
+    options: [
+      'Environment variables override appsettings files; command-line arguments override environment variables',
+      'appsettings.json always wins because it is loaded first and cached at startup',
+      'User secrets take top priority in all environments including production',
+      'All sources have equal precedence — the last registered provider wins regardless of source type'
+    ],
+    answer: 0
+  },
+
+  // New 10 questions — Web & ASP.NET (advanced)
+  {
+    id: 'w11', cat: 'Web & HTTP', catClass: 'cat-web',
+    q: 'A colleague wants to use <code>GET</code> to submit a payment form with card details. What is the correct method and why?',
+    options: [
+      'POST — because GET appends data to the URL (visible in logs/history), while POST sends it in the request body keeping it out of URLs',
+      'GET is fine — both methods encrypt data equally over HTTPS so neither is more secure',
+      'PUT — because it is designed for creating new resources like a payment record on the server',
+      'GET is preferred for forms because browsers cache it, making repeat submissions faster'
+    ],
+    answer: 0
+  },
+  {
+    id: 'w12', cat: 'Web & HTTP', catClass: 'cat-web',
+    q: 'What is the semantic difference between <code>PUT</code> and <code>PATCH</code> in HTTP?',
+    options: [
+      'PUT replaces the entire resource with the provided representation; PATCH applies a partial update to specific fields only',
+      'PATCH replaces the entire resource; PUT updates only the fields that changed since the last request',
+      'PUT is idempotent and PATCH is not — that is the only practical difference between them',
+      'PUT is for creating new resources; PATCH is for deleting a subset of a resource\'s fields'
+    ],
+    answer: 0
+  },
+  {
+    id: 'w13', cat: 'Web & HTTP', catClass: 'cat-web',
+    q: 'How does <code>HTTPS</code> prevent a man-in-the-middle (MITM) attack?',
+    options: [
+      'TLS uses asymmetric encryption during the handshake to establish a shared secret; the server\'s certificate is verified by a trusted CA, so an interceptor cannot impersonate the server without the private key',
+      'HTTPS blocks all intermediate network nodes from receiving packets by encrypting the IP headers',
+      'The browser maintains a direct tunnel to the server\'s IP, making routing through third-party nodes physically impossible',
+      'HTTPS adds a digital signature to each packet; routers reject any packet whose signature does not match the sender\'s MAC address'
+    ],
+    answer: 0
+  },
+  {
+    id: 'w14', cat: 'Web & HTTP', catClass: 'cat-web',
+    q: 'Your friend Ahmed pushes <code>appsettings.json</code> to GitHub with the real database password inside. What went wrong and how should secrets be handled?',
+    options: [
+      'Secrets should never live in appsettings.json; use User Secrets locally (dev-only, never committed) and environment variables or a secrets manager in production',
+      'It is acceptable because appsettings.json is compiled into the binary and cannot be read from the repository',
+      'The fix is to rename the file to appsettings.secret.json — Git ignores files with "secret" in the name by default',
+      'Secrets in appsettings.json are safe as long as the repository is private and the team is small'
+    ],
+    answer: 0
+  },
+  {
+    id: 'w15', cat: 'Web & HTTP', catClass: 'cat-web',
+    q: 'What is the correct order ASP.NET Core reads configuration sources, from lowest to highest priority?',
+    options: [
+      'appsettings.json → appsettings.{Environment}.json → User Secrets (dev) → Environment Variables → Command-line args',
+      'Command-line args → Environment Variables → User Secrets → appsettings.{Environment}.json → appsettings.json',
+      'User Secrets → appsettings.json → appsettings.{Environment}.json → Environment Variables → Command-line args',
+      'Environment Variables → appsettings.json → User Secrets → appsettings.{Environment}.json → Command-line args'
+    ],
+    answer: 0
+  },
+  {
+    id: 'w16', cat: 'Web & HTTP', catClass: 'cat-web',
+    q: 'What is the responsibility of <code>appsettings.json</code> versus <code>launchSettings.json</code>?',
+    options: [
+      'appsettings.json holds application configuration (connection strings, feature flags) deployed to all environments; launchSettings.json is a local dev-only file controlling how the IDE launches the app and is never deployed',
+      'launchSettings.json holds runtime application settings; appsettings.json is only read during the build process and discarded afterward',
+      'Both files serve the same purpose — launchSettings.json is the newer replacement for appsettings.json',
+      'appsettings.json is for infrastructure settings like ports; launchSettings.json stores business logic configuration like feature toggles'
+    ],
+    answer: 0
+  },
+  {
+    id: 'w17', cat: 'Web & HTTP', catClass: 'cat-web',
+    q: 'In <code>Program.cs</code>, what is <code>WebApplication.CreateBuilder(args)</code> responsible for?',
+    options: [
+      'It creates a builder object that sets up the DI container, configuration providers, logging, and hosting environment before the app is built',
+      'It immediately starts the HTTP server and begins listening for incoming requests on the configured ports',
+      'It compiles all middleware into a pipeline and returns the finished WebApplication ready to run',
+      'It reads appsettings.json only and returns a configuration object used to register services'
+    ],
+    answer: 0
+  },
+  {
+    id: 'w18', cat: 'Web & HTTP', catClass: 'cat-web',
+    q: 'After calling <code>builder.Build()</code> in Program.cs, what does the returned <code>app</code> object represent and what is it used for?',
+    options: [
+      'app is a WebApplication — it is used to configure the HTTP middleware pipeline (app.UseRouting, app.UseAuthentication, etc.) and to map endpoints before running',
+      'app is the DI service container — it is used to register additional services that were missed in the builder phase',
+      'app represents the running HTTP server instance — calling any Use() method on it restarts the server with the new configuration',
+      'app is a deployment descriptor — it serializes the pipeline configuration to a JSON manifest consumed by the hosting environment'
+    ],
+    answer: 0
+  },
+  {
+    id: 'w19', cat: 'Web & HTTP', catClass: 'cat-web',
+    q: 'Which HTTP methods typically include a <code>request body</code>, and which do not — and why?',
+    options: [
+      'POST, PUT, PATCH typically carry a body (sending data to create/update); GET, DELETE, HEAD conventionally do not — GET retrieves by URL and sending bodies on GET is technically allowed but semantically wrong and often ignored',
+      'All HTTP methods must include a body — an empty body is sent as an empty JSON object {} by convention',
+      'Only GET and POST support a body; PUT, PATCH, and DELETE are header-only methods by the HTTP specification',
+      'Whether a body is included is determined entirely by the Content-Type header — if it is absent, no method can carry a body'
+    ],
+    answer: 0
+  },
+  {
+    id: 'w20', cat: 'Web & HTTP', catClass: 'cat-web',
+    q: 'An HTTP <code>response body</code> is absent in which of these scenarios?',
+    options: [
+      'A 204 No Content response (e.g., after a successful DELETE) and a HEAD request response — both intentionally omit the body',
+      'Only 404 responses omit the body; all 2xx responses always include a body even if the resource is empty',
+      'The response body is always present — a missing body means the connection was dropped before transfer completed',
+      'GET responses never include a body; they only return status codes and headers to indicate resource availability'
+    ],
+    answer: 0
+  }
+];
+
+// Shuffle utility
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+let questions = [];
+let studentName = '';
+
+function startQuiz() {
+  const nameInput = document.getElementById('student-name');
+  const nameError = document.getElementById('name-error');
+  studentName = nameInput.value.trim();
+  if (!studentName || studentName.length < 2) {
+    nameError.textContent = '⚠ Please enter your full name to begin.';
+    nameInput.focus();
+    return;
+  }
+  nameError.textContent = '';
+
+  // Shuffle questions
+  questions = shuffle(ALL_QUESTIONS);
+
+  document.getElementById('name-gate').style.display = 'none';
+  document.getElementById('quiz-section').style.display = 'block';
+
+  renderQuestions();
+  updateProgress();
+}
+
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+function renderQuestions() {
+  const container = document.getElementById('questions-container');
+  container.innerHTML = '';
+
+  questions.forEach((q, idx) => {
+    // Shuffle options while tracking correct answer
+    const optionIndices = shuffle([0, 1, 2, 3]);
+    q._shuffledOptions = optionIndices.map(i => q.options[i]);
+    q._shuffledCorrect = optionIndices.indexOf(q.answer);
+
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.id = `card-${q.id}`;
+
+    const choicesHTML = q._shuffledOptions.map((opt, oi) => `
+      <label class="choice-label" id="label-${q.id}-${oi}" onclick="selectChoice('${q.id}', ${oi})">
+        <input type="radio" name="${q.id}" value="${oi}">
+        <div class="choice-letter">${LETTERS[oi]}</div>
+        <span class="choice-text">${opt}</span>
+      </label>
+    `).join('');
+
+    card.innerHTML = `
+      <div class="q-meta">
+        <span class="q-num">Q${idx + 1}</span>
+        <span class="q-category ${q.catClass}">${q.cat}</span>
+      </div>
+      <div class="question-text">${q.q}</div>
+      <div class="choices" id="choices-${q.id}">${choicesHTML}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function selectChoice(qId, optIdx) {
+  const q = questions.find(x => x.id === qId);
+  q._selected = optIdx;
+
+  // Update UI
+  for (let i = 0; i < 4; i++) {
+    const lbl = document.getElementById(`label-${qId}-${i}`);
+    if (lbl) lbl.classList.toggle('selected', i === optIdx);
+  }
+  updateProgress();
+}
+
+function updateProgress() {
+  const answered = questions.filter(q => q._selected !== undefined).length;
+  const pct = (answered / questions.length) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('q-counter').textContent = `${answered} / ${questions.length}`;
+}
+
+function submitQuiz() {
+  const unanswered = questions.filter(q => q._selected === undefined).length;
+  if (unanswered > 0) {
+    const confirm = window.confirm(`You have ${unanswered} unanswered question(s). Submit anyway?`);
+    if (!confirm) return;
+  }
+  showResults();
+}
+
+function getGrade(pct) {
+  if (pct >= 85) return 'a';
+  if (pct >= 70) return 'b';
+  if (pct >= 50) return 'c';
+  return 'f';
+}
+
+const MESSAGES = {
+  a: [
+    "🏆 You're basically a walking Stack Overflow answer. Hire yourself immediately.",
+    "🎯 Crushing it! Your compiler is jealous of how clean your logic is.",
+    "🚀 Outstanding! If code quality were a sport, you'd be on the Olympic team.",
+    "✨ Look at you, turning caffeine and semicolons into brilliance. Respect."
+  ],
+  b: [
+    "💪 Solid performance! A few more Stack Overflow tabs and you're basically senior-level.",
+    "👍 Good job! Your code runs — which is honestly more than we expected on a Monday.",
+    "📈 Strong work! You clearly know your stuff. Just avoid the 2 AM push to main.",
+    "🔥 Nice result! Your variables are well-named and your logic is mostly sensible."
+  ],
+  c: [
+    "😅 Hey, at least the code compiled! That's... definitely a start.",
+    "🐛 Passing! But your bugs are still writing fan mail to your inbox.",
+    "🤔 Not bad! Remember: every senior dev was once googling 'how to exit vim'.",
+    "📚 Room to grow! The good news: you can only go up from here. The bad news: there's a lot of up."
+  ],
+  f: [
+    "💀 Your code called — it's fine, but it wants you to open the docs more often.",
+    "🎲 Plot twist: you scored this low so there's nowhere to go but UP. Inspirational, really.",
+    "☕ Don't panic! Every great developer started here. Read, practice, repeat.",
+    "🪲 Even Stack Overflow was born from confusion. Come back stronger next time!"
+  ]
+};
+
+function getFunnyMessage(grade, score, total) {
+  const pool = MESSAGES[grade];
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function showResults() {
+  document.getElementById('quiz-section').style.display = 'none';
+  const resultSection = document.getElementById('result-section');
+  resultSection.style.display = 'block';
+
+  let correct = 0, wrong = 0, skipped = 0;
+  questions.forEach(q => {
+    if (q._selected === undefined) skipped++;
+    else if (q._selected === q._shuffledCorrect) correct++;
+    else wrong++;
+  });
+
+  const pct = Math.round((correct / questions.length) * 100);
+  const grade = getGrade(pct);
+  const gradeClass = 'grade-' + grade;
+
+  document.getElementById('result-name').textContent = studentName;
+  const scoreBig = document.getElementById('result-score');
+  scoreBig.textContent = correct;
+  scoreBig.className = 'result-score-big ' + gradeClass;
+  document.getElementById('result-out-of').textContent = `out of ${questions.length} questions`;
+
+  const pctEl = document.getElementById('result-percent');
+  pctEl.textContent = pct + '%';
+  pctEl.className = 'result-percent ' + gradeClass;
+
+  document.getElementById('result-funny').textContent = getFunnyMessage(grade, correct, questions.length);
+
+  document.getElementById('chip-correct').textContent = `${correct} Correct`;
+  document.getElementById('chip-wrong').textContent = `${wrong} Wrong`;
+  document.getElementById('chip-skip').textContent = `${skipped} Skipped`;
+
+  // Render review
+  const reviewContainer = document.getElementById('review-container');
+  reviewContainer.innerHTML = '';
+
+  questions.forEach((q, idx) => {
+    let status, statusClass, cardClass;
+    if (q._selected === undefined) {
+      status = 'Skipped'; statusClass = 'status-skipped'; cardClass = 'skipped';
+    } else if (q._selected === q._shuffledCorrect) {
+      status = '✓ Correct'; statusClass = 'status-correct'; cardClass = 'correct';
+    } else {
+      status = '✗ Wrong'; statusClass = 'status-wrong'; cardClass = 'wrong';
+    }
+
+    let answersHTML = '';
+    if (q._selected !== undefined && q._selected !== q._shuffledCorrect) {
+      answersHTML += `<div class="review-answer your-wrong">
+        <span class="review-answer-icon">✗</span>
+        <span><strong>Your answer:</strong> ${q._shuffledOptions[q._selected]}</span>
+      </div>`;
+    }
+    if (q._selected === undefined || q._selected !== q._shuffledCorrect) {
+      answersHTML += `<div class="review-answer correct-ans">
+        <span class="review-answer-icon">✓</span>
+        <span><strong>Correct answer:</strong> ${q._shuffledOptions[q._shuffledCorrect]}</span>
+      </div>`;
+    }
+    if (q._selected !== undefined && q._selected === q._shuffledCorrect) {
+      answersHTML += `<div class="review-answer your-correct">
+        <span class="review-answer-icon">✓</span>
+        <span><strong>Your answer:</strong> ${q._shuffledOptions[q._selected]}</span>
+      </div>`;
+    }
+
+    const card = document.createElement('div');
+    card.className = `review-card ${cardClass}`;
+    card.innerHTML = `
+      <div class="review-q-meta">
+        <span class="q-num">Q${idx + 1}</span>
+        <span class="q-category ${q.catClass}">${q.cat}</span>
+        <span class="review-status ${statusClass}">${status}</span>
+      </div>
+      <div class="review-q-text">${q.q}</div>
+      <div class="review-answers">${answersHTML}</div>
+    `;
+    reviewContainer.appendChild(card);
+  });
+
+  resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// Enter key support for name field
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('student-name').addEventListener('keydown', e => {
+    if (e.key === 'Enter') startQuiz();
+  });
+});
+</script>
+
+
+</body></html>
